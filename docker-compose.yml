@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: dotnet_sqlserver
+    environment:
+      ACCEPT_EULA: "Y"
+      SA_PASSWORD: "SqlServer@2003!"
+    ports:
+      - "1433:1433"
+    volumes:
+      - sql_data:/var/opt/mssql
+
+volumes:
+  sql_data:

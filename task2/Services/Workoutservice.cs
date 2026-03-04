@@ -1,24 +1,27 @@
 using task2.Interfaces;
 using task2.Models;
+using task2.Data;
+
 namespace task2.Services;
 
 public class WorkoutService : IWorkoutService
 {
-    private static readonly List<Workout> _workouts = new()
+    private readonly AppDbContext _context;
+
+    public WorkoutService(AppDbContext context)
     {
-        new Workout { Id = 1, Title = "CrossFit WOD", DurationMinutes = 45 },
-        new Workout { Id = 2, Title = "Yoga Flow", DurationMinutes = 60 }
-    };
-    private static int _nextId = 3;
+        _context = context;
+    }
 
+    public List<Workout> GetAll()
+        => _context.Workouts.ToList();
 
-    public List<Workout> GetAll() => _workouts;
-
-    public Workout? GetById(int id) => _workouts.FirstOrDefault(w => w.Id == id);
+    public Workout? GetById(int id)
+        => _context.Workouts.FirstOrDefault(w => w.Id == id);
 
     public void Add(Workout workout)
     {
-        workout.Id = _nextId++;
-        _workouts.Add(workout);
+        _context.Workouts.Add(workout);
+        _context.SaveChanges();
     }
 }
